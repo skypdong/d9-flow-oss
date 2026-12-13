@@ -1,0 +1,20 @@
+{
+  "version": "phase4b-1",
+  "files": [
+    "scripts/Start-AgentsTeam.ps1",
+    "scripts/CodexOutputSchema.ps1",
+    "scripts/RunApproval.ps1",
+    "scripts/CodexEnvironment.ps1",
+    "scripts/RunChecks.ps1",
+    "prompts/00-shared-contract.md",
+    "prompts/ticket-fetcher.md",
+    "prompts/orchestrator.md",
+    "prompts/ba-analyst.md",
+    "schemas/ticket-fetch.schema.json",
+    "schemas/orchestrator-decision.schema.json",
+    "schemas/ba-analysis.schema.json",
+    "scripts/Reject-Codex.ps1",
+    "scripts/Test-ReadOnlyAnalysisPolicy.ps1"
+  ],
+  "source": "Repository-owned d9 Flow runner with constrained simulation/read-only analysis branches and a fail-closed model-free native policy gate."
+}

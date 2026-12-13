@@ -1,0 +1,38 @@
+name: d9-flow-source
+
+services:
+  app:
+    image: d9-flow:source
+    build:
+      context: .
+      dockerfile: Dockerfile
+    init: true
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${D9_HTTP_PORT:-5180}:8080"
+    environment:
+      D9_API_PORT: "5090"
+      D9_FRONTEND_PORT: "${D9_HTTP_PORT:-5180}"
+      D9_DATA_DIR: /var/lib/d9-flow
+      D9_WORKFLOW_SIMULATION_ENABLED: "${D9_WORKFLOW_SIMULATION_ENABLED:-false}"
+      D9_PROMPT_AI_API_KEY: "${D9_PROMPT_AI_API_KEY:-}"
+      D9_PROMPT_AI_MODEL: "${D9_PROMPT_AI_MODEL:-}"
+    volumes:
+      - workflow-data:/var/lib/d9-flow
+    read_only: true
+    tmpfs:
+      - /tmp:size=32m,mode=1777
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "--silent", "--max-time", "3", "http://127.0.0.1:8080/api/health"]
+      interval: 10s
+      timeout: 5s
+      start_period: 10s
+      retries: 6
+    stop_grace_period: 15s
+
+volumes:
+  workflow-data:

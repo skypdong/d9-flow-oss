@@ -1,0 +1,66 @@
+{
+  "id": "78036c77-3ff2-46f1-be9d-ba5401727eb2",
+  "name": "Phase 5 BA Requirements Pack",
+  "createdAt": "2026-11-24T10:53:14.042829100+00:00",
+  "updatedAt": "2026-11-24T10:53:14.042829100+00:00",
+  "steps": [
+    {
+      "id": "2e5a1d9a-ece6-4070-b540-9778a4d4be4d",
+      "type": "agent",
+      "name": "Analyze requirements",
+      "instructions": "",
+      "agentId": "ba-analyst",
+      "agentRole": "BA / Analyst",
+      "x": 310.0,
+      "y": 290.0
+    },
+    {
+      "id": "f22f51e0-2084-4663-ab72-69f4a72e9516",
+      "type": "custom",
+      "name": "Write specification",
+      "instructions": "",
+      "agentId": "ba-analyst",
+      "agentRole": "BA / Analyst",
+      "x": 625.0,
+      "y": 95.0
+    },
+    {
+      "id": "a4298efd-ccbd-4911-b15b-663c5e788eb8",
+      "type": "custom",
+      "name": "Write report",
+      "instructions": "",
+      "agentId": "ba-analyst",
+      "agentRole": "BA / Analyst",
+      "x": 625.0,
+      "y": 415.0
+    },
+    {
+      "id": "0b928c62-4bbc-4487-aea8-e0c8e6817864",
+      "type": "agent",
+      "name": "Review",
+      "instructions": "",
+      "agentId": "ba-analyst",
+      "agentRole": "BA / Analyst",
+      "x": 960.0,
+      "y": 290.0
+    }
+  ],
+  "connections": [
+    {
+      "from": "2e5a1d9a-ece6-4070-b540-9778a4d4be4d",
+      "to": "f22f51e0-2084-4663-ab72-69f4a72e9516"
+    },
+    {
+      "from": "2e5a1d9a-ece6-4070-b540-9778a4d4be4d",
+      "to": "a4298efd-ccbd-4911-b15b-663c5e788eb8"
+    },
+    {
+      "from": "f22f51e0-2084-4663-ab72-69f4a72e9516",
+      "to": "0b928c62-4bbc-4487-aea8-e0c8e6817864"
+    },
+    {
+      "from": "a4298efd-ccbd-4911-b15b-663c5e788eb8",
+      "to": "0b928c62-4bbc-4487-aea8-e0c8e6817864"
+    }
+  ]
+}

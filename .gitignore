@@ -1,0 +1,29 @@
+/backend/target/
+/frontend/node_modules/
+/frontend/dist/
+/frontend/test-results/
+/frontend/playwright-report/
+/.data/
+# Local verification artifacts and the generated sharing archive.
+/verification/
+/d9-flow-share.zip
+/verification/checks.json
+/verification/logs/
+*.tsbuildinfo
+/verification/e2e-data/
+/verification/e2e-repositories/
+/verification/serena-runtime/
+/.serena/
+
+# Local configuration and credentials.
+.env
+.env.*
+!.env.example
+.envrc
+.npmrc
+*.pem
+*.key
+*.p12
+*.pfx
+pairing.json
+analysis-fixture-pairing.json

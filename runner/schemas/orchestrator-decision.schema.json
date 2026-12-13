@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.d9-flow/schemas/orchestrator-decision.schema.json",
+  "title": "Orchestrator Decision",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "ticketKey",
+    "runFolder",
+    "status",
+    "currentPhase",
+    "nextAgent",
+    "decision",
+    "reason",
+    "actions",
+    "blockers",
+    "updatedArtifacts"
+  ],
+  "properties": {
+    "ticketKey": { "type": "string", "minLength": 1 },
+    "runFolder": { "type": "string", "minLength": 1 },
+    "status": {
+      "type": "string",
+      "enum": ["ready", "blocked", "complete", "failed", "needs-user-input"]
+    },
+    "currentPhase": {
+      "type": "string",
+      "enum": ["intake", "analysis", "assignment", "implementation", "review", "verification", "fix-loop", "done"]
+    },
+    "nextAgent": {
+      "type": "string",
+      "enum": ["ba-analyst", "be-db", "db", "fe", "strict-reviewer", "verifier", "user", "none"]
+    },
+    "decision": { "type": "string", "minLength": 1 },
+    "reason": { "type": "string", "minLength": 1 },
+    "parallelAllowed": { "type": "boolean", "default": false },
+    "agentPlan": {
+      "type": "array",
+      "description": "Empty during intake. Ready assignment decisions contain one explicit required/not-required decision for each DB, BE and FE role. Optional only for legacy saved decisions.",
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["agentId", "required", "reason"],
+        "properties": {
+          "agentId": { "type": "string", "enum": ["db", "be-db", "fe"] },
+          "required": { "type": "boolean" },
+          "reason": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "actions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["type", "description"],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": ["create-artifact", "update-state", "run-agent", "request-user-input", "create-fix-request", "mark-complete", "stop"]
+          },
+          "targetAgent": {
+            "type": "string",
+            "enum": ["ba-analyst", "be-db", "db", "fe", "strict-reviewer", "verifier", "orchestrator", "user", "none"]
+          },
+          "description": { "type": "string", "minLength": 1 },
+          "artifactPath": { "type": "string" }
+        }
+      }
+    },
+    "repoLocks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["repo", "ownerAgent", "reason"],
+        "properties": {
+          "repo": { "type": "string", "minLength": 1 },
+          "pathGlob": { "type": "string" },
+          "ownerAgent": {
+            "type": "string",
+            "enum": ["be-db", "db", "fe", "orchestrator"]
+          },
+          "reason": { "type": "string", "minLength": 1 }
+        }
+      },
+      "default": []
+    },
+    "blockers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["owner", "question", "impact"],
+        "properties": {
+          "owner": {
+            "type": "string",
+            "enum": ["user", "ba-analyst", "be-db", "db", "fe", "strict-reviewer", "verifier", "orchestrator"]
+          },
+          "question": { "type": "string", "minLength": 1 },
+          "impact": { "type": "string", "minLength": 1 },
+          "neededBy": { "type": "string" }
+        }
+      }
+    },
+    "artifactContents": {
+      "type": "array",
+      "description": "Markdown documents returned as data; the runner validates allowed paths and saves them.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "content"],
+        "properties": {
+          "path": { "type": "string", "enum": ["analysis/specification.md", "assignments/db.md", "assignments/be-db.md", "assignments/fe.md"] },
+          "content": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "updatedArtifacts": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    }
+  }
+}

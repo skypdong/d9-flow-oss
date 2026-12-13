@@ -1,0 +1,12 @@
+# Opt-in only: the source must be an existing folder explicitly chosen by the user.
+services:
+  app:
+    environment:
+      D9_REPOSITORIES_ROOT: /workspace
+    volumes:
+      - type: bind
+        source: ${D9_REPOSITORIES_FOLDER:?Set D9_REPOSITORIES_FOLDER to the folder you want to share}
+        target: /workspace
+        read_only: true
+        bind:
+          create_host_path: false

@@ -1,0 +1,5 @@
+# Opt-in reuse of an existing Docker catalog. Compose does not manage this volume.
+volumes:
+  workflow-data:
+    external: true
+    name: ${D9_EXISTING_DATA_VOLUME:?Set D9_EXISTING_DATA_VOLUME to an existing Docker volume}

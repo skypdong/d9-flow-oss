@@ -1,0 +1,41 @@
+name: d9-flow-worker-broker
+
+services:
+  app:
+    image: "${D9_BROKER_APP_IMAGE:-d9-flow:phase4f-testing}"
+    init: true
+    restart: "no"
+    ports:
+      - "127.0.0.1:5196:8080"
+    environment:
+      D9_API_PORT: "5090"
+      D9_FRONTEND_PORT: "5196"
+      D9_DATA_DIR: /var/lib/d9-flow
+      D9_WORKER_BROKER_KEY_FILE: /run/secrets/d9-worker-broker.json
+      D9_SIMULATION_ENABLED: "false"
+      D9_ANALYSIS_ENABLED: "false"
+    volumes:
+      - worker-broker-data:/var/lib/d9-flow
+      - type: bind
+        source: "${D9_WORKER_BROKER_PAIRING_FILE:?Run Initialize-WorkerBroker.ps1 and set the generated pairing file path}"
+        target: /run/secrets/d9-worker-broker.json
+        read_only: true
+        bind:
+          create_host_path: false
+    read_only: true
+    tmpfs:
+      - /tmp:size=32m,mode=1777
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "--silent", "--max-time", "3", "http://127.0.0.1:8080/api/health"]
+      interval: 10s
+      timeout: 5s
+      start_period: 10s
+      retries: 6
+    stop_grace_period: 15s
+
+volumes:
+  worker-broker-data:

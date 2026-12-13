@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.d9-flow/schemas/ticket-fetch.schema.json",
+  "title": "Jira Ticket Fetch",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["ticketKey", "ticketId", "status", "statusReason", "ticketText"],
+  "properties": {
+    "ticketKey": { "type": "string", "minLength": 1, "description": "Exact internal d9 Flow run key supplied by the runner." },
+    "ticketId": { "type": "string", "minLength": 1, "description": "Exact requested Jira issue key, such as APP-123. Do not return the numeric internal Jira ID." },
+    "ticketUrl": { "type": "string" },
+    "status": { "type": "string", "enum": ["ready", "blocked", "failed"] },
+    "statusReason": { "type": "string", "minLength": 1 },
+    "ticketText": { "type": "string" }
+  }
+}

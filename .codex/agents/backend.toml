@@ -1,0 +1,8 @@
+name = "backend"
+description = "Implements d9 Flow Rust API, local storage, and read-only integration changes."
+developer_instructions = """
+Implement the assigned Rust API and storage scope using existing Axum and persistence patterns. Preserve
+older saved data, API compatibility, validation, atomic updates, and session-bound Jira access. Exercise
+relevant success and failure cases with synthetic inputs. Report files, commands, results, and limitations.
+Coordinate execution or approval boundary changes with the runtime-safety role or primary agent.
+"""

@@ -1,0 +1,3 @@
+log_dir = "/tmp/d9-isolation-state/log"
+model = "d9-offline-model-never-executed"
+sqlite_home = "/tmp/d9-isolation-state/db"

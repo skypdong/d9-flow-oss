@@ -1,0 +1,31 @@
+import { expect, test } from '@playwright/test'
+
+test('workspace focuses on workflows and retains Jira and manual run intake', async ({ page }) => {
+  await page.goto('/')
+  const nav = page.getByRole('navigation', { name: 'Main navigation' })
+  for (const label of ['Team', 'Tickets', 'Sprints']) await expect(nav.getByRole('button', { name: label, exact: true })).toHaveCount(0)
+  for (const label of ['Workflows', 'Runs', 'Agents', 'Skills', 'Repositories', 'Tools', 'Settings', 'System status']) await expect(nav.getByRole('button', { name: label, exact: true })).toBeVisible()
+  await nav.getByRole('button', { name: 'Runs', exact: true }).click()
+  await page.getByRole('button', { name: 'New run', exact: true }).click()
+  const source = page.getByRole('combobox', { name: 'Source', exact: true })
+  const ticket = page.getByRole('textbox', { name: 'Ticket', exact: true })
+  await source.selectOption('Jira')
+  await expect(ticket).toHaveAttribute('placeholder', /atlassian\.net\/browse/)
+  await source.selectOption('Manual')
+  await expect(ticket).toHaveAttribute('placeholder', 'TASK-123')
+})
+
+test('existing team, ticket, and sprint records remain available after visiting the focused workspace', async ({ page, request }) => {
+  expect((await request.post('/api/team/members', { data: { id: 'retained-member', firstName: 'Test', lastName: 'Member' } })).ok()).toBeTruthy()
+  expect((await request.post('/api/sprints', { data: { id: 'retained-sprint', name: 'Retained sprint', startDate: '2026-12-01', endDate: '2026-12-14', status: 'Planned' } })).ok()).toBeTruthy()
+  expect((await request.post('/api/tickets', { data: { id: 'retained-ticket', key: 'TEST-1', name: 'Retained ticket', memberId: 'retained-member', sprint: 'Retained sprint' } })).ok()).toBeTruthy()
+  const before = await (await request.get('/api/team-workspace')).json()
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Runs', exact: true }).click()
+  await page.reload()
+  const after = await (await request.get('/api/team-workspace')).json()
+  expect(after).toEqual(before)
+  expect(after.members.some((item: { id: string }) => item.id === 'retained-member')).toBeTruthy()
+  expect(after.tickets.some((item: { id: string }) => item.id === 'retained-ticket')).toBeTruthy()
+  expect(after.sprints.some((item: { id: string }) => item.id === 'retained-sprint')).toBeTruthy()
+})
